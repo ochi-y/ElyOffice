@@ -42,7 +42,7 @@ fn replacements(families: &[String]) -> Option<String> {
             .any(|family| family.eq_ignore_ascii_case(name))
     };
     let mut pairs = String::new();
-    for (local, english) in [("仿宋", "FangSong"), ("楷体", "KaiTi")] {
+    for (local, english) in crate::fonts::GB2312 {
         let legacy = [format!("{local}_GB2312"), format!("{english}_GB2312")];
         if legacy.iter().any(|name| installed(name)) || !(installed(local) || installed(english)) {
             continue;

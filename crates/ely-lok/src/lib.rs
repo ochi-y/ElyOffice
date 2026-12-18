@@ -5,6 +5,8 @@ pub mod commands;
 mod endpoint;
 mod events;
 mod ffi;
+mod fonts;
+pub use fonts::compatible_font;
 mod handshake;
 pub use handshake::Probe;
 pub mod history;

@@ -122,6 +122,7 @@ pub(super) const FR: &[(&str, &str)] = &[
     ("doc.tint.apply", "Appliquer"),
     ("doc.zoom.fit_width", "Ajuster à la largeur"),
     ("doc.zoom.fit_page", "Ajuster à la page"),
+    ("doc.fonts.substitutions", "Substitution de polices"),
     (
         "doc.fonts.missing",
         "Polices absentes de cet ordinateur : {fonts}. Les lignes et les pages peuvent bouger.",

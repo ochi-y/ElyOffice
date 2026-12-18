@@ -116,6 +116,7 @@ pub(super) const JA: &[(&str, &str)] = &[
     ("doc.tint.apply", "適用"),
     ("doc.zoom.fit_width", "幅に合わせる"),
     ("doc.zoom.fit_page", "ページに合わせる"),
+    ("doc.fonts.substitutions", "フォントの置換"),
     (
         "doc.fonts.missing",
         "このコンピューターにないフォント: {fonts}。行やページの位置が変わることがあります。",

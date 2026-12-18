@@ -110,6 +110,7 @@ pub(super) const VI: &[(&str, &str)] = &[
     ("doc.tint.apply", "Áp dụng"),
     ("doc.zoom.fit_width", "Vừa chiều rộng"),
     ("doc.zoom.fit_page", "Vừa trang"),
+    ("doc.fonts.substitutions", "Thay thế phông chữ"),
     (
         "doc.fonts.missing",
         "Máy tính này không có các phông chữ: {fonts}. Dòng và trang có thể xê dịch.",

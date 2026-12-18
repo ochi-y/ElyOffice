@@ -119,6 +119,7 @@ pub(super) const DE: &[(&str, &str)] = &[
     ("doc.tint.apply", "Übernehmen"),
     ("doc.zoom.fit_width", "Seitenbreite"),
     ("doc.zoom.fit_page", "Ganze Seite"),
+    ("doc.fonts.substitutions", "Schriftersetzungen"),
     (
         "doc.fonts.missing",
         "Schriftarten, die auf diesem Computer fehlen: {fonts}. Zeilen und Seiten können sich verschieben.",

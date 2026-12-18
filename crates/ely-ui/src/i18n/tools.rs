@@ -113,6 +113,7 @@ pub(super) const EN: &[(&str, &str)] = &[
     ("doc.tint.apply", "Apply"),
     ("doc.zoom.fit_width", "Fit Width"),
     ("doc.zoom.fit_page", "Fit Page"),
+    ("doc.fonts.substitutions", "Font substitutions"),
     (
         "doc.fonts.missing",
         "Fonts not on this computer: {fonts}. Lines and pages may move.",
@@ -263,6 +264,7 @@ pub(super) const ZH_CN: &[(&str, &str)] = &[
     ("doc.tint.apply", "应用"),
     ("doc.zoom.fit_width", "适合宽度"),
     ("doc.zoom.fit_page", "适合整页"),
+    ("doc.fonts.substitutions", "字体替换"),
     (
         "doc.fonts.missing",
         "本机缺少字体：{fonts}。行与页可能移动。",

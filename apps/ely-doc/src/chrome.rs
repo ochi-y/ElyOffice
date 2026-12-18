@@ -10,8 +10,8 @@ use ely_gpui_component::{
 use ely_lok::LokView;
 use gpui::prelude::FluentBuilder as _;
 use gpui::{
-    AnyElement, AnyView, Context, Entity, IntoElement, ParentElement as _, Render, Styled as _,
-    WeakEntity, Window, div,
+    AnyElement, AnyView, App, Context, Entity, IntoElement, ParentElement as _, Render,
+    SharedString, Styled as _, WeakEntity, Window, div,
 };
 
 use ely_office::prelude::*;
@@ -27,6 +27,7 @@ impl Docs {
         let status = StatusBar::new().left(self.state_item("doc-state", cx));
         let status = status.when_some(self.page_item(cx), |status, item| status.left(item));
         let status = status.when_some(self.links_item(cx), |status, item| status.left(item));
+        let status = status.when_some(self.font_item(cx), |status, item| status.left(item));
         let locked = self
             .review
             .read(cx)
@@ -49,6 +50,46 @@ impl Docs {
             status.right(width).right(page)
         });
         status.when_some(self.zoom_control(cx), |status, zoom| status.right(zoom))
+    }
+
+    /// Keep compatible substitutions available without interrupting reading.
+    fn font_item(&self, cx: &Context<Self>) -> Option<StatusBarItem> {
+        let tab = self.active_tab()?;
+        let fonts = tab.view.read(cx).missing_fonts();
+        let compatible = fonts
+            .iter()
+            .filter(|(font, used)| ely_lok::compatible_font(font, used));
+        let details: SharedString = Self::font_list(compatible, cx)?.into();
+        let this = cx.entity().downgrade();
+        Some(
+            StatusBarItem::new("doc-font-substitutions")
+                .icon(IconName::Info)
+                .label(Self::text(cx, "doc.fonts.substitutions", &[]))
+                .tooltip(details.clone())
+                .on_click(move |_, _, cx| {
+                    let _ = this.update(cx, |docs, cx| {
+                        docs.toast(details.clone(), Severity::Info, cx)
+                    });
+                }),
+        )
+    }
+
+    fn font_list<'a>(
+        fonts: impl Iterator<Item = &'a (String, Vec<String>)>,
+        cx: &App,
+    ) -> Option<String> {
+        let names: Vec<_> = fonts
+            .map(|(font, used)| match used.is_empty() {
+                true => font.clone(),
+                false => Self::text(
+                    cx,
+                    "fonts.instead",
+                    &[("font", font), ("used", &used.join(", "))],
+                )
+                .to_string(),
+            })
+            .collect();
+        (!names.is_empty()).then(|| names.join(", "))
     }
 
     pub(crate) fn body(&self, cx: &mut Context<Self>) -> AnyElement {
@@ -75,20 +116,13 @@ impl Docs {
                 .children(self.find_box(cx))
                 .children(self.context_menu(cx))
                 .into_any_element();
-            // Each lost font names what drew it.
-            let fonts: Vec<String> = (tab.view.read(cx).missing_fonts().iter())
-                .map(|(font, used)| match used.is_empty() {
-                    true => font.clone(),
-                    false => Self::text(
-                        cx,
-                        "fonts.instead",
-                        &[("font", font), ("used", &used.join(", "))],
-                    )
-                    .to_string(),
-                })
-                .collect();
-            let fonts = fonts.join(", ");
-            let fonts = (!fonts.is_empty()).then(|| {
+            let missing = tab
+                .view
+                .read(cx)
+                .missing_fonts()
+                .iter()
+                .filter(|(font, used)| !ely_lok::compatible_font(font, used));
+            let fonts = Self::font_list(missing, cx).map(|fonts| {
                 let warning = Self::text(cx, "doc.fonts.missing", &[("fonts", &fonts)]);
                 Banner::new("doc-fonts", Severity::Warning, warning)
             });

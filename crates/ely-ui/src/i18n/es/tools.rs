@@ -119,6 +119,7 @@ pub(super) const ES: &[(&str, &str)] = &[
     ("doc.tint.apply", "Aplicar"),
     ("doc.zoom.fit_width", "Ajustar al ancho"),
     ("doc.zoom.fit_page", "Ajustar a la página"),
+    ("doc.fonts.substitutions", "Sustitución de fuentes"),
     (
         "doc.fonts.missing",
         "Fuentes que no están en este equipo: {fonts}. Las líneas y las páginas pueden cambiar.",

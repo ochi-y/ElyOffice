@@ -113,6 +113,7 @@ pub(super) const KO: &[(&str, &str)] = &[
     ("doc.tint.apply", "적용"),
     ("doc.zoom.fit_width", "너비에 맞추기"),
     ("doc.zoom.fit_page", "페이지에 맞추기"),
+    ("doc.fonts.substitutions", "글꼴 대체"),
     (
         "doc.fonts.missing",
         "이 컴퓨터에 없는 글꼴: {fonts}. 줄과 페이지가 바뀔 수 있습니다.",
