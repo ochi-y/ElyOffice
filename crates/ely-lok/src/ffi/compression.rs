@@ -214,6 +214,19 @@ impl Uno {
             Self::interface(result)
         }
     }
+
+    fn modified(&self, model: &Owned) -> Result<bool> {
+        let mut modified = 0u8;
+        unsafe {
+            self.call(
+                model,
+                c"com.sun.star.util.XModifiable::isModified",
+                addr_of_mut!(modified).cast(),
+                &mut [],
+            )?;
+        }
+        Ok(modified != 0)
+    }
 }
 
 impl Lok {
@@ -232,6 +245,8 @@ impl Lok {
             )?;
             let settings = Uno::interface(out)?;
             let properties = uno.query(&settings, c"com.sun.star.beans.XPropertySet")?;
+            let state = uno.query(&model, c"com.sun.star.util.XModifiable")?;
+            let was_modified = uno.modified(&state)?;
             let mut name = uno.text(c"CharacterCompressionType");
             let short = uno.ty(SHORT, c"short");
             let mut value = Any {
@@ -244,7 +259,18 @@ impl Lok {
                 c"com.sun.star.beans.XPropertySet::setPropertyValue",
                 null_mut(),
                 &mut [addr_of_mut!(name.0).cast(), addr_of_mut!(value).cast()],
-            )
+            )?;
+            // Import runs before the view accepts edits.
+            if !was_modified && uno.modified(&state)? {
+                let mut clean = 0u8;
+                uno.call(
+                    &state,
+                    c"com.sun.star.util.XModifiable::setModified",
+                    null_mut(),
+                    &mut [addr_of_mut!(clean).cast()],
+                )?;
+            }
+            Ok(())
         }
     }
 }
