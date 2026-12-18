@@ -14,6 +14,8 @@ mod complete;
 mod events;
 #[cfg(unix)]
 mod fatal;
+#[cfg(windows)]
+mod fonts;
 mod history;
 #[cfg(windows)]
 mod holders;
@@ -53,6 +55,10 @@ pub fn run(
     let _ = teardown::PROFILE.set(profile_dir.clone());
     #[cfg(windows)]
     messages::unaware()?;
+    #[cfg(windows)]
+    if let Err(error) = fonts::configure(Path::new(install)) {
+        log::warn!("lok-worker: skipped Windows font substitutions: {error}");
+    }
     let lok = Lok::hook(Path::new(install), &profile_url)?;
     stages::step("kernel hooked", false);
     #[cfg(unix)]
