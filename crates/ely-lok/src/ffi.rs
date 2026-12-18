@@ -62,6 +62,8 @@ macro_rules! call {
 
 #[cfg(target_os = "macos")]
 mod accessory;
+#[cfg(all(windows, target_arch = "x86_64"))]
+mod compression;
 mod document;
 mod slideshow;
 pub use document::{Raw, close_window};

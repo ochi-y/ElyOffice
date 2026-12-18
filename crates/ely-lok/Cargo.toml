@@ -28,6 +28,8 @@ libc.workspace = true
 
 [target.'cfg(windows)'.dependencies]
 windows-sys.workspace = true
+quick-xml.workspace = true
+zip.workspace = true
 
 [dev-dependencies]
 ely-platform = { workspace = true, features = ["test-support"] }

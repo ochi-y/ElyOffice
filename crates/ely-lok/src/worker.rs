@@ -26,6 +26,8 @@ mod pasted;
 mod revision;
 mod save;
 mod slides;
+#[cfg(all(windows, target_arch = "x86_64"))]
+mod spacing;
 mod stages;
 mod stall;
 mod teardown;
@@ -404,6 +406,15 @@ fn load(lok: &Lok, url: &str, password: String, filter: &str) -> io::Result<u64>
         loaded => loaded?,
     };
     stages::first_document(&began);
+    #[cfg(all(windows, target_arch = "x86_64"))]
+    if doc.kind() == 0
+        && let Some(mode) = spacing::compression(url)
+    {
+        match lok.docx_compression(&doc, mode) {
+            Ok(()) => log::info!("lok-worker: Writer character compression {mode}"),
+            Err(error) => log::warn!("lok-worker: keeping default character compression: {error}"),
+        }
+    }
     // A session number per load; native pointers get reused.
     let id = revision::session();
     crate::events::watch(id, &doc);
